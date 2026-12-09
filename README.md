@@ -105,6 +105,14 @@ brew install jonesbusy/tap/orasj
 orasj --version
 ```
 
+On any platform with [JBang](https://www.jbang.dev/), run the released JAR through the [`jonesbusy/jbang-catalog`](https://github.com/jonesbusy/jbang-catalog) alias, or install it as an `orasj` command on your `PATH`. It requires Java 25 or newer; JBang downloads a matching JDK if none is installed.
+
+```sh
+jbang orasj@jonesbusy/jbang-catalog --help
+jbang app install orasj@jonesbusy/jbang-catalog
+orasj --version
+```
+
 The native archives and the cross-platform JAR can also be downloaded from [GitHub Releases](https://github.com/jonesbusy/oras-java-cli/releases).
 
 ## Releases
