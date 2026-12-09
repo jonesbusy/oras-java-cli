@@ -1,0 +1,20 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":configMigration",
+    ":semanticCommitsDisabled",
+    "helpers:pinGitHubActionDigests",
+    "schedule:weekly"
+  ],
+  "labels": ["dependencies"],
+  "rebaseWhen": "conflicted",
+  "packageRules": [
+    {
+      "description": "Quarkus and quarkus-oras must stay on the same Quarkus line: update them together",
+      "matchManagers": ["maven"],
+      "matchPackageNames": ["io.quarkus.platform:**", "io.quarkus:**", "io.quarkiverse.oras:**"],
+      "groupName": "Quarkus stack"
+    }
+  ]
+}
