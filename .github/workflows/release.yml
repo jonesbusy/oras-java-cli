@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   version:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
@@ -27,7 +27,7 @@ jobs:
 
   jar:
     needs: version
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     env:
       RELEASE_VERSION: ${{ needs.version.outputs.version }}
     steps:
@@ -113,7 +113,7 @@ jobs:
 
   release:
     needs: [version, jar, native]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     steps:
